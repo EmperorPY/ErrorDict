@@ -33,15 +33,13 @@ def paste_error():
 
     # Loop through every entry in the loaded JSON list one by one
     for item in errors:
-        # Convert the entry into a plain string so we can search inside it
-        text = str(item)
-        
-        # Check two things: 
+        # Check two things:
         # 1. 'query' is not empty (prevents dumping the whole file on an empty clipboard)
         # 2. The copied text appears anywhere inside the lowercase entry
-        if query and query in text.lower():
-            # Add the matching entry to the bottom ("end") of the textbox + 2 blank lines
-            result_box.insert("end", text + "\n\n")
+        if query and query in str(item).lower():
+            # Format as pretty JSON and add to the textbox + 2 blank lines
+            formatted = json.dumps(item, indent=2)
+            result_box.insert("end", formatted + "\n\n")
 
     # Check if the textbox is still empty after the loop finished
     if not result_box.get("0.0", "end").strip():
@@ -56,7 +54,7 @@ ctk.CTkLabel(root, text="ErrorDict", font=("Inter", 50)).pack()
 # Subtitle label; wraplength=300 forces text onto a new line once it hits 300px wide
 ctk.CTkLabel(
     root,
-    text="A collection of common errors and their solutions to minimise token usage and improve efficiency",
+    text="A collection of common errors and their solutions to minimise token usage and improve efficiency", 
     font=("Inter", 20),
     wraplength=300,
 ).pack(pady=10)  # pady=10 adds 10px of vertical breathing room above and below
